@@ -1,6 +1,6 @@
 # Testing — System Design Study Desk 2026.12.09-1
 
-**118 checks pass:** 56 unit tests (`node tests/run.js`) and 62 browser checks in real Chrome (`bash tests/browser/run.sh`).
+**131 checks pass:** 56 unit tests (`node tests/run.js`) and 75 browser checks in real Chrome (`bash tests/browser/run.sh`).
 All 249 links in the topic list were validated live (`tools/check-links.py`).
 Every browser suite starts on its own fresh preview server, i.e. as a brand-new user with an empty Google Sheet.
 
@@ -80,7 +80,7 @@ The server tests cover:
 | `study.js` — studying | 11 | AI notes (fetch article → generate → save, demo AI); copy-paste AI prompt and paste-back; manual notes; flashcard editor; flashcard drill; revision session after 3 days; auto-plan; filters and search; priority; editor account; no JS errors |
 | `mobile.js` — 390 px phone | 9 | The page is exactly the screen width and the bottom nav is on screen; every page without horizontal scroll; full-width drawer; no JS errors |
 | `content.js` — content in the UI | 14 | **Every topic of the list is shown once with its exact link** (HLD 113, LLD 109); sections appear in the list's order; the new LLD sections and topics; **all 22 Scaler second resources** on the row and in the drawer with exact links; header resources; links open in a new tab; layout at **360, 390 and 430 px phones and 768 / 1024 px tablets** (exact screen width, no horizontal scroll, navigation reachable, no cards cut off or titles clipped); no JS errors |
-| `setup.js` — setup page | 9 | Title and favicon; both files load with matching versions; generated properties (lowercased email, SETTINGS, TOPICS_CSV_URL only over https, APP_NAME); the CSV is reachable; copy puts the full Code.gs on the clipboard; sharing advice; form and checklist survive reload; dark + phone; no JS errors |
+| `setup.js` — setup page (redesigned) | 22 | Title, favicon, hero, topic count; first visit (guided: only step 1 open, 0%, step 1 current); both files load with matching versions; **email validation** (invalid → inline error and the Value button is disabled; valid → lowercased); SETTINGS JSON, pace, https-only `TOPICS_CSV_URL`; **target date in the past warns**; **sheet link without an ID → error**, full URL → `SPREADSHEET_ID`; sharing advice and clean email lists; copy buttons (full Code.gs, exact values, “✓ Copied”); **Continue → next step** (collapse, open next, rail, 14%); reopen by click and Enter (aria-expanded); progress survives reload; finishing all steps → “You’re all set” at 100%; **Start over** confirms, resets and reopens step 1 (answers kept); rail links open steps; **file-load failure → clear warning**; dark theme persists; 360 / 390 / 430 / 768 px layouts with every step expanded; no JS errors |
 
 ## Bugs found and fixed
 
@@ -96,6 +96,7 @@ The server tests cover:
 10. **Loading could hang forever:** the first load now times out after 60 s with a clear error and Try again. The import times out after 120 s.
 11. **Sidebar labels wrapped** (“High-Level Design” next to the % badge). They're now **HLD** / **LLD**, with the full names on the page headings and in tooltips.
 12. **Track pages on phones:** a large lone progress ring took the first screen, and the priority filter ran off the edge. Now a small ring sits beside the title and the filters wrap (checked at 360 / 390 / 430 px).
+13. **Setup page always showed “The files couldn’t be loaded”:** the warning’s `display: flex` overrode its `hidden` attribute. Hidden elements now always stay hidden (found by the new setup-page test).
 
 ## Not covered here
 
