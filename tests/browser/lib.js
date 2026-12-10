@@ -24,7 +24,7 @@ async function open(opts = {}) {
 }
 const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + '.png') });
 const results = [];
-async function check(name, fn) { try { await fn(); results.push('✓ ' + name); } catch (e) { results.push('✗ ' + name + '\n    ' + String(e.message).split('\n')[0]); } }
+async function check(name, fn) { try { await fn(); results.push('✓ ' + name); } catch (e) { results.push('✗ ' + name + '\n    ' + String(e.message).split('\n').slice(0, process.env.FULL_ERR ? 6 : 1).join('\n    ')); } }
 const assert = (v, msg) => { if (!v) throw new Error(msg || 'assertion failed'); };
 const report = () => { console.log(results.join('\n')); const f = results.filter(r => r.startsWith('✗')).length; console.log(`\n${results.length - f} passed, ${f} failed`); return f; };
 module.exports = { open, shot, check, assert, report, BASE, SHOTS };

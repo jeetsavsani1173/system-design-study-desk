@@ -110,10 +110,12 @@ kbd { font-family: var(--sans); font-size: 11px; padding: 1px 6px; border-radius
   position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px;
   padding: 22px 14px; border-right: 1px solid var(--line); background: var(--bg-2);
 }
-.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 18px; }
-.logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow); }
-.brand-title { font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.1; }
-.brand-sub { font-size: 11.5px; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 6px 18px; }
+.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, #14b8a6, #0e7490); box-shadow: 0 2px 6px rgba(14, 116, 144, .28), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.logo svg { width: 58%; height: 58%; }
+.brand-txt { min-width: 0; flex: 1; }
+.brand-title { font-family: var(--serif); font-weight: 700; font-size: 15.5px; letter-spacing: -.015em; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 .nav { display: flex; flex-direction: column; gap: 3px; }
 .nav .tab {
   display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left;
@@ -141,7 +143,7 @@ kbd { font-family: var(--sans); font-size: 11px; padding: 1px 6px; border-radius
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .m-brand { display: none; align-items: center; gap: 9px; white-space: nowrap; font-family: var(--serif); font-weight: 700; font-size: 17px; }
-.m-brand .logo { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+.m-brand .logo { width: 30px; height: 30px; border-radius: 9px; }
 .search-trigger {
   flex: 1; max-width: 520px; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
   border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--faint); text-align: left; transition: border-color .15s, box-shadow .15s;
@@ -471,6 +473,8 @@ a.res-card:hover, .res-card a.rc-main:hover .rc-t { border-color: var(--accent);
 .check input { accent-color: var(--accent); width: 17px; height: 17px; }
 .preview { padding: 15px; border-radius: 14px; background: var(--accent-soft); font-size: 13.5px; }
 .preview b { color: var(--accent); }
+.modal-x { position: sticky; top: 0; float: right; z-index: 3; margin: -6px -6px 10px 14px; width: 34px; height: 34px; }
+.ai-top .dr-close { position: static; flex: none; width: 38px; height: 38px; }
 .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .palette-wrap { position: fixed; inset: 0; z-index: 80; background: rgba(25, 22, 15, .4); backdrop-filter: blur(3px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .palette-wrap.on { opacity: 1; pointer-events: auto; }
@@ -706,6 +710,8 @@ body.resizing .drawer { transition: none; }
 .ai-upsell .au-ico { font-size: 22px; }
 .ai-upsell .au-txt { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .ai-upsell .au-txt span { color: var(--muted); line-height: 1.5; }
+.sr-src { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.yt-help { margin-top: 8px; font-size: 13px; } .yt-help summary { cursor: pointer; font-weight: 600; } .yt-help ol { margin: 8px 0 0; padding-left: 20px; } .yt-help li { margin: 3px 0; }
 .ai-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
 .ai-top h2 { margin: 0 !important; margin-right: auto !important; }
 .ai-top .icon-btn { width: 38px; height: 38px; }
@@ -833,8 +839,8 @@ details.prompt-prev textarea { margin-top: 8px; }
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
-        <div class="logo">🏗️</div>
-        <div><div class="brand-title" id="brand-title">System Design Study Desk</div><div class="brand-sub">HLD · LLD interview prep</div></div>
+        <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="10" width="16" height="12" rx="3"/><rect x="8" y="42" width="16" height="12" rx="3"/><rect x="40" y="42" width="16" height="12" rx="3"/><path d="M32 22v9M16 42v-6h32v6"/></svg></div>
+        <div class="brand-txt"><div class="brand-title" id="brand-title" title="System Design Study Desk">System Design Study Desk</div><div class="brand-sub">HLD · LLD interview prep</div></div>
       </div>
       <nav class="nav">
         <button data-view="dashboard" class="tab active"><span class="ti">🏠</span><span class="tl">Home</span><span class="nb" id="nb-dashboard"></span></button>
@@ -849,7 +855,7 @@ details.prompt-prev textarea { margin-top: 8px; }
 
     <div class="content">
       <header class="topbar">
-        <div class="m-brand"><div class="logo">🏗️</div><span id="m-brand-title">Study Desk</span></div>
+        <div class="m-brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><rect x="24" y="10" width="16" height="12" rx="3"/><rect x="8" y="42" width="16" height="12" rx="3"/><rect x="40" y="42" width="16" height="12" rx="3"/><path d="M32 22v9M16 42v-6h32v6"/></svg></div><span id="m-brand-title">Study Desk</span></div>
         <button class="search-trigger" id="btn-search-wide">🔍<span>Search any topic…</span><kbd>⌘K</kbd></button>
         <div class="top-actions">
           <button class="icon-btn" id="btn-search" title="Search topics (⌘K or /)" aria-label="Search topics">🔍</button>
@@ -953,7 +959,7 @@ details.prompt-prev textarea { margin-top: 8px; }
   const canEdit = () => !!S.user.canEdit;
 
   // Must match APP_VERSION in Code.gs — a mismatch means only one of the two files was updated.
-  const CLIENT_VERSION = '2026.12.09-1';
+  const CLIENT_VERSION = '2026.12.10-1';
 
   function call(fn) {
     const args = Array.prototype.slice.call(arguments, 1);
@@ -1008,7 +1014,7 @@ details.prompt-prev textarea { margin-top: 8px; }
     if (data.today) { const local = iso(new Date()); const d = Math.round((parse(data.today) - parse(local)) / 86400000); dayShift = Math.abs(d) <= 1 ? d : 0; }
     const name = data.appName || 'System Design Study Desk';
     document.title = name;
-    $('#brand-title').textContent = name;
+    $('#brand-title').textContent = name; $('#brand-title').title = name;
     $('#m-brand-title').textContent = name.length > 22 ? 'Study Desk' : name;
     S.user = data.user || S.user;
     S.settings = Object.assign(S.settings, data.settings || {});
@@ -1217,6 +1223,7 @@ details.prompt-prev textarea { margin-top: 8px; }
     }
     if (patch.notes !== undefined) it.notes = patch.notes;
     if (patch.study !== undefined) it.study = patch.study;
+    if (patch.studySource !== undefined) it.studySource = Object.assign({ on: today() }, patch.studySource);
     if (patch.cards !== undefined) it.cards = patch.cards;
     if (!opts.silentRender) refresh({ pop: patch.status ? key : null });
 
@@ -2341,7 +2348,8 @@ details.prompt-prev textarea { margin-top: 8px; }
           <div class="toc-h">On this page</div>
           ${tocItems.map(x => x.sep ? '<div class="toc-sep"></div>' : x.id ? `<button class="toc-item ${x.off ? 'off' : ''}" data-jump="${x.id}" title="${x.off ? 'Not written yet' : 'Jump to ' + esc(x.label)}">
               <span class="ti-i">${x.icon}</span><span>${esc(x.label)}</span>${x.count ? `<span class="ct">${x.count}</span>` : x.off ? '<span class="ct">—</span>' : ''}</button>` : '').join('')}
-          <div class="toc-foot">${filled.length} of ${STUDY.length} sections written${cards.length ? ` · ${cards.length} flashcard${cards.length === 1 ? '' : 's'}` : ''}</div>
+          <div class="toc-foot">${filled.length} of ${STUDY.length} sections written${cards.length ? ` · ${cards.length} flashcard${cards.length === 1 ? '' : 's'}` : ''}
+            ${it.studySource && SOURCE_LABEL[it.studySource.kind] ? `<div class="sr-src" id="sr-src" title="Where these notes came from">Source: ${SOURCE_LABEL[it.studySource.kind]}${it.studySource.host ? ' · ' + esc(it.studySource.host) : ''}${it.studySource.on ? ' · ' + esc(it.studySource.on) : ''}</div>` : ''}</div>
         </nav>
         <div class="sr-body" id="sr-body">
           <div class="sr-doc">
@@ -2501,8 +2509,12 @@ details.prompt-prev textarea { margin-top: 8px; }
     const sec = S.sections[it.sectionId];
     const context = [sec ? sec.name : '', it.group].filter(Boolean).join(' › ');
     const body = article.trim();
-    const src = body
+    const kindNote = !body ? '' : meta.kind === 'outline'
+      ? '(This is NOT a transcript: it is the video\'s title, description and chapter list. Use it to see which points the video covers, then write the notes from well-established knowledge of "' + it.title + '", covering those points in that order. Never claim what the speaker said, and do not mark points "(general)".)\n\n'
+      : meta.kind === 'transcript' ? '(This is a video transcript. It is spoken language and may contain filler words or speech-recognition mistakes; fix obvious mistakes silently and ignore sponsor messages and channel promotion.)\n\n' : '';
+    const src = kindNote ? kindNote + body : body
       ? (meta.auto ? '(Text extracted automatically from the web page. It may contain leftover page text such as menus, author info or related links. Ignore anything unrelated to "' + it.title + '".' + (meta.truncated ? ' The article was shortened to fit; work with what is included.' : '') + ')\n\n' : '') + body
+      : meta.kind === 'general' && meta.topicOnly ? '(No source text: write the notes from well-established knowledge of the topic and end EVERY point with "(general)".)'
       : '(Article text not included. Open and read the source link above. If you cannot access it, say so on the first line and then answer from well-established knowledge, marking every point "(general)".)';
     return `You are my system design interview coach. Turn the article below into concise, interview-ready study notes about "${it.title}".
 
@@ -2510,7 +2522,7 @@ Context: ${t.fullName} (${t.name})${context ? ' · ' + context : ''}
 Source: ${meta.url || it.url || 'not provided'}
 
 Rules:
-- Base the notes on the article. If you add widely known facts the article doesn't cover, end that point with "(general)".
+${meta.kind === 'outline' ? "- Follow the video's outline: cover each chapter's point, and add what an interviewer expects on top." : "- Base the notes on the article. If you add widely known facts the article doesn't cover, end that point with \"(general)\"."}
 - Write short bullet points starting with "- ". No filler, no marketing language.
 - Explain like a senior engineer answering an interviewer: precise terms, concrete reasoning.
 - Never leave a section empty — if the article has nothing for it, give a short general answer marked "(general)".
@@ -2722,10 +2734,32 @@ ${src}
     return ok;
   }
 
+  const isVideoUrl = u => /(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/i.test(host(String(u || '')));
+  const SOURCE_LABEL = { article: '📄 Article', transcript: '🎬 Video transcript', outline: '🎬 Video outline + AI knowledge', general: '🧠 Topic only (AI’s general knowledge)', pasted: '✎ Text you pasted' };
+
+  /** Strips YouTube transcript timestamps ("0:00", "12:34 text", "1 minute, 5 seconds") and joins the lines into paragraphs. */
+  function cleanTranscript(text) {
+    const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    const lead = /^\s*\[?\(?(?:\d{1,2}:)?\d{1,2}:\d{2}\)?\]?\s*/, only = /^\s*\[?\(?(?:\d{1,2}:)?\d{1,2}:\d{2}\)?\]?\s*$/;
+    const spoken = /^\s*(?:\d+\s+(?:hours?|minutes?|seconds?),?\s*)+$/i;
+    const full = lines.filter(l => l.trim());
+    const stamped = full.filter(l => lead.test(l) || spoken.test(l)).length;
+    if (full.length < 4 || stamped < full.length * 0.25) return { text: String(text || ''), removed: 0 };
+    const kept = []; let removed = 0;
+    lines.forEach(l => {
+      if (only.test(l) || spoken.test(l)) { removed++; return; }
+      if (lead.test(l)) { removed++; l = l.replace(lead, ''); }
+      if (l.trim()) kept.push(l.trim());
+    });
+    const out = [];
+    for (let i = 0; i < kept.length; i += 8) out.push(kept.slice(i, i + 8).join(' '));
+    return { text: out.join('\n\n'), removed: removed };
+  }
+
   function openAiImport(key, returnTo) {
     const it = S.byKey[key];
     if (!it || !canEdit()) return;
-    const d = aiDrafts[key] || (aiDrafts[key] = { article: '', response: '', mode: 'replace', addCards: true, source: it.url ? 'main' : 'alt', fetch: null, token: 0, gen: null, genToken: 0 });
+    const d = aiDrafts[key] || (aiDrafts[key] = { article: '', response: '', mode: 'replace', addCards: true, source: !it.url || (isVideoUrl(it.url) && it.alt && it.alt.url && !isVideoUrl(it.alt.url)) ? 'alt' : 'main', fetch: null, token: 0, gen: null, genToken: 0 });
     const hasNotes = studyCount(it) > 0;
     const ai = S.ai || {};
     const aiMode = ai.configured ? getAiMode() : 'manual';
@@ -2739,6 +2773,7 @@ ${src}
           <button data-val="manual" class="${aiMode === 'manual' ? 'on' : ''}" title="Copy a prompt into ChatGPT or any assistant and paste the answer back">📋 Copy & paste</button>
         </div>
         <button class="icon-btn" id="ai-gear" title="AI assistant settings (key, model, preferences)" aria-label="AI assistant settings">⚙️</button>` : ''}
+        <button class="dr-close" data-act="close-modal" title="Close (Esc) — your draft is kept" aria-label="Close AI study notes">✕</button>
       </div>
       ${ai.configured ? '' : `<div class="ai-upsell"><div class="au-ico">✨</div><div class="au-txt"><b>Want this done automatically?</b>
           <span>${ai.canManage ? 'Connect your OpenAI account once (about a minute) and the AI will read the article and fill in every section and flashcard in one click.' : 'Ask the owner of this tracker to connect OpenAI in ⚙️ Settings — then the AI can fill in every section in one click.'} For now, copy & paste below works with any assistant.</span></div>
@@ -2750,7 +2785,7 @@ ${src}
           ${it.url && it.alt && it.alt.url ? `<div class="seg" id="ai-src" style="margin-bottom:10px"><button data-val="main" class="${d.source === 'main' ? 'on' : ''}">${resIcon(it.url)} ${esc(host(it.url))}</button><button data-val="alt" class="${d.source === 'alt' ? 'on' : ''}">${resIcon(it.alt.url)} ${esc(host(it.alt.url))}</button></div>` : ''}
           <div id="ai-fetch"></div>
           <textarea class="input" id="ai-article" data-key="${esc(key)}" rows="5" placeholder="The article text appears here automatically. You can also paste or edit it yourself…">${esc(d.article)}</textarea>
-          <div class="btn-row" style="margin-top:8px"><button class="btn sm" id="ai-refetch" title="Fetch the article again">🔄 Fetch again</button><span class="muted" id="ai-words" style="font-size:12px"></span></div>
+          <div class="btn-row" style="margin-top:8px"><button class="btn sm" id="ai-refetch" title="Fetch the article again">🔄 Fetch again</button><button class="btn sm" id="ai-general" title="Write the notes from the AI’s own knowledge of this topic, without any article text">🧠 Use topic only</button><span class="muted" id="ai-words" style="font-size:12px"></span></div>
         </div>
         <div class="step" data-mode="auto"><h4><span class="n">2</span>Generate the notes</h4>
           ${ai.configured
@@ -2777,6 +2812,8 @@ ${src}
       const srcUrl = () => d.source === 'alt' ? (it.alt && it.alt.url) : it.url;
       const live = () => { const a = $('#ai-article'); return a && a.dataset.key === key ? a : null; }; // this modal may have been closed/replaced
       const isAuto = () => !!(d.fetch && d.fetch.text && d.article === d.fetch.text);
+      /** What the AI gets: article / outline (fetched), transcript / pasted (typed in), general (nothing). */
+      const kindNow = () => { const a = live() || art; if (!a.value.trim()) return 'general'; if (isAuto()) return d.fetch.kind === 'outline' ? 'outline' : 'article'; return d.transcript ? 'transcript' : 'pasted'; };
       const renderFetch = () => {
         const box = $('#ai-fetch'), a = live();
         if (!box || !a) return;
@@ -2785,6 +2822,12 @@ ${src}
         const open = url ? ` <a class="link" href="${esc(url)}" target="_blank" rel="noopener">Open the page ↗</a>` : '';
         const copyBtn = $('#ai-copy'), re = $('#ai-refetch'), gen = $('#ai-gen');
         const busy = !!(f && f.loading);
+        const altArticle = d.source === 'main' && it.alt && it.alt.url && !isVideoUrl(it.alt.url);
+        const transcriptHelp = isVideoUrl(url) && /youtu/i.test(url) ? `<details class="yt-help"><summary>For exact notes: paste the video’s transcript</summary><ol>
+            <li><a class="link" href="${esc(url)}" target="_blank" rel="noopener">Open the video ↗</a> on a computer and click <b>…more</b> under the title.</li>
+            <li>Scroll to the end of the description and click <b>Show transcript</b>.</li>
+            <li>Click inside the transcript panel, press <kbd>⌘/Ctrl</kbd> <kbd>A</kbd> then <kbd>⌘/Ctrl</kbd> <kbd>C</kbd>.</li>
+            <li>Paste it in the box below. Timestamps are removed for you.</li></ol></details>` : '';
         if (copyBtn) { copyBtn.disabled = busy; copyBtn.textContent = busy ? '⏳ Fetching article…' : '📋 Copy prompt'; }
         if (gen && !(d.gen && d.gen.loading)) { gen.disabled = busy; gen.textContent = busy ? '⏳ Fetching article…' : '✨ Generate notes & flashcards'; }
         if (re) re.hidden = !url || busy;
@@ -2796,12 +2839,18 @@ ${src}
         else if (!f) { html = ''; }
         else if (f.loading) { cls = 'loading'; html = `<span class="spin"></span>Fetching the article from <b>${esc(host(url))}</b>… this usually takes a few seconds.`; }
         else if (a.value.trim() && !isAuto()) { cls = 'info'; html = `✎ Using the text you pasted or edited (${wc.toLocaleString()} words).`; }
+        else if (f.kind === 'outline' && f.status === 'partial') {
+          cls = 'info';
+          html = `🎬 <b>Video outline fetched</b> — “${esc(f.title)}”${f.channel ? ' by ' + esc(f.channel) : ''}. ${esc(f.message)} The AI uses it as a guide and writes the notes from its own knowledge.${altArticle ? ` <button class="btn sm" id="ai-use-alt">Use the ${esc(host(it.alt.url))} article instead</button>` : ''}${transcriptHelp}`;
+        }
         else if (f.status === 'ok') { cls = 'ok'; html = `✓ <b>Article fetched automatically</b> from ${esc(f.host)} · ${f.words.toLocaleString()} words.${f.truncated ? ' It was long, so only the first part is included.' : ''}`; }
         else if (f.status === 'partial') { cls = 'warn'; html = `⚠ <b>Only part of the article could be read.</b> ${esc(f.message)} Check the text below, or${open.replace('Open', 'open')}, copy the full text and paste it here to replace it.`; }
-        else { cls = 'err'; html = `✕ <b>Couldn’t fetch the article automatically.</b> ${esc(f.message)}${f.reason === 'video' ? '' : ' Copy the text from the page and paste it below.'}${open}`; }
+        else { cls = 'err'; html = `✕ <b>Couldn’t fetch the ${f.reason === 'video' ? 'video details' : 'article'} automatically.</b> ${esc(f.message)}${f.reason === 'video' ? '' : ' Copy the text from the page and paste it below, or use the topic only.'}${open}${f.reason === 'video' ? transcriptHelp : ''}`; }
+        if (a.value.trim() && !isAuto() && d.transcript) html = `🎬 <b>Using the transcript you pasted</b> (${wc.toLocaleString()} words${d.transcript > 1 ? ', ' + (d.transcript - 1) + ' timestamps removed' : ''}).`;
         box.className = 'fetch-status ' + cls;
         box.hidden = !html;
         box.innerHTML = html;
+        const useAlt = $('#ai-use-alt', box); if (useAlt) useAlt.onclick = () => { const b = $('#ai-src button[data-val="alt"]', m); if (b) b.click(); };
       };
       const fetchNow = async () => {
         const url = srcUrl();
@@ -2826,7 +2875,7 @@ ${src}
       const updatePrompt = () => {
         const a = live() || art;
         d.article = a.value;
-        prev.value = buildPrompt(it, a.value, { url: srcUrl(), auto: isAuto(), truncated: !!(d.fetch && d.fetch.truncated) });
+        prev.value = buildPrompt(it, a.value, { url: srcUrl(), auto: isAuto(), truncated: !!(d.fetch && d.fetch.truncated), kind: kindNow(), topicOnly: !!d.topicOnly });
         renderFetch();
         const n = prev.value.length;
         $('#ai-size', m).innerHTML = `${n.toLocaleString()} characters${n > 60000 ? ' · <b style="color:var(--danger)">very long — some assistants may cut it off</b>' : ''}`;
@@ -2861,7 +2910,13 @@ ${src}
         if (cb) cb.addEventListener('change', () => { d.addCards = cb.checked; });
         save.disabled = false;
       };
-      art.addEventListener('input', updatePrompt);
+      art.addEventListener('input', () => { if (!art.value.trim()) d.transcript = 0; else d.topicOnly = false; updatePrompt(); });
+      art.addEventListener('paste', () => setTimeout(() => {
+        const c = cleanTranscript(art.value);
+        if (c.removed) { art.value = c.text; toast(`Transcript cleaned: ${c.removed} timestamp${c.removed === 1 ? '' : 's'} removed`); }
+        d.transcript = c.removed || isVideoUrl(srcUrl()) ? c.removed + 1 : 0;
+        updatePrompt();
+      }, 0));
       resp.addEventListener('input', () => { d.respEdited = true; updateParse(); });
       $('#ai-refetch', m).onclick = () => fetchNow();
 
@@ -2893,10 +2948,10 @@ ${src}
         box.hidden = false;
         if (g.loading) {
           box.className = 'fetch-status loading';
-          box.innerHTML = `<span class="spin"></span><b>The AI is reading the article and writing your notes…</b> <span id="ai-gen-timer">${Math.round((Date.now() - g.started) / 1000)}s</span> · usually 10–40 seconds. You can keep this open or close it — the result will be waiting here.`;
+          box.innerHTML = `<span class="spin"></span><b>${g.kind === 'general' ? 'The AI is writing your notes from the topic…' : g.kind === 'outline' ? 'The AI is following the video outline and writing your notes…' : 'The AI is reading the article and writing your notes…'}</b> <span id="ai-gen-timer">${Math.round((Date.now() - g.started) / 1000)}s</span> · usually 10–40 seconds. You can keep this open or close it — the result will be waiting here.`;
         } else if (g.ok) {
           box.className = 'fetch-status ok';
-          box.innerHTML = `✓ <b>Generated by ${esc(g.model)}</b> in ${g.secs}s${g.usage && g.usage.total ? ' · ' + g.usage.total.toLocaleString() + ' tokens' : ''}.${g.general ? ' <b>No article text was used</b>, so points are from general knowledge.' : ''}${g.warning ? ' ' + esc(g.warning) : ''} ${g.saved ? '<b>Saved to your notes.</b>' : 'Review the answer below, then save.'}`;
+          box.innerHTML = `✓ <b>Generated by ${esc(g.model)}</b> in ${g.secs}s${g.usage && g.usage.total ? ' · ' + g.usage.total.toLocaleString() + ' tokens' : ''}.${g.general ? ' <b>No article text was used</b>, so points are from general knowledge.' : g.kind === 'outline' ? ' Written from the video outline and the AI’s knowledge.' : ''}${g.warning ? ' ' + esc(g.warning) : ''} ${g.saved ? '<b>Saved to your notes.</b>' : 'Review the answer below, then save.'}`;
         } else {
           box.className = 'fetch-status err';
           box.innerHTML = `✕ <b>The notes couldn’t be generated.</b> ${esc(g.message)}
@@ -2906,23 +2961,24 @@ ${src}
         }
       };
       let timer = null;
-      const generate = async () => {
+      const generate = async topicOnly => {
         const a = live() || art;
-        let allowGeneral = false;
+        let allowGeneral = !!topicOnly && !a.value.trim();
         if (d.fetch && d.fetch.loading) return toast('Wait for the article to finish loading');
-        if (!a.value.trim()) {
+        if (!a.value.trim() && !allowGeneral) {
           if (!confirm('There is no article text (it could not be fetched and nothing was pasted).\n\nGenerate from the AI’s general knowledge instead? Points will be marked “(general)”.')) return;
           allowGeneral = true;
         }
         if (resp.value.trim() && d.respEdited && !confirm('Replace the answer that is already in step 3 with a newly generated one?')) return;
         const token = ++d.genToken;
-        d.gen = { loading: true, started: Date.now() };
+        const kind = kindNow();
+        d.gen = { loading: true, started: Date.now(), kind: kind };
         renderGen();
         clearInterval(timer);
         timer = setInterval(() => { const t = $('#ai-gen-timer'); if (t && d.gen && d.gen.loading) t.textContent = Math.round((Date.now() - d.gen.started) / 1000) + 's'; else clearInterval(timer); }, 1000);
         let r;
         try {
-          r = await call('generateStudyNotes', key, { article: a.value, source: d.source, auto: isAuto(), truncated: !!(d.fetch && d.fetch.truncated), allowGeneral: allowGeneral });
+          r = await call('generateStudyNotes', key, { article: a.value, source: d.source, auto: isAuto(), truncated: !!(d.fetch && d.fetch.truncated), allowGeneral: allowGeneral, kind: kind });
         } catch (e) {
           const msg = errMsg(e);
           r = { ok: false, message: /permission|authori[sz]|UrlFetchApp|external_request/i.test(msg) ? 'The app needs permission to connect to external services: redeploy it and accept the new permission.' : msg };
@@ -2935,7 +2991,7 @@ ${src}
         try { pretty = JSON.stringify(JSON.parse(r.text), null, 2); } catch (e) { /* keep raw; the parser repairs it */ }
         d.response = pretty;
         d.respEdited = false;
-        d.gen = { ok: true, model: r.model, secs: secs, usage: r.usage, warning: r.warning, general: r.general };
+        d.gen = { ok: true, model: r.model, secs: secs, usage: r.usage, warning: r.warning, general: r.general, kind: kind, host: host(srcUrl()) };
         // The modal may have been closed (the answer waits in the draft) or reopened (a new instance shows it).
         if (d.view && d.view.alive()) d.view.onGen();
       };
@@ -2952,6 +3008,15 @@ ${src}
         timer = setInterval(() => { const t = $('#ai-gen-timer'); if (t && d.gen && d.gen.loading) t.textContent = Math.round((Date.now() - d.gen.started) / 1000) + 's'; else clearInterval(timer); }, 1000);
       }
       const genBtn = $('#ai-gen', m); if (genBtn) genBtn.onclick = () => generate();
+      $('#ai-general', m).onclick = () => {
+        if (art.value.trim() && !confirm('Clear the article text and write the notes from the topic only?')) return;
+        d.token++; // ignore a fetch that is still running
+        d.fetch = null; art.value = ''; d.article = ''; d.transcript = 0; d.topicOnly = true;
+        updatePrompt();
+        const autoOn = S.ai && S.ai.configured && getAiMode() === 'auto';
+        if (autoOn) generate(true);
+        else toast('Prompt updated: the AI will use its own knowledge of the topic');
+      };
       renderGen();
       const srcSeg = $('#ai-src', m);
       if (srcSeg) srcSeg.addEventListener('click', e => {
@@ -2980,7 +3045,11 @@ ${src}
           study[x.id] = (d.mode === 'append' && study[x.id] ? study[x.id] + '\n\n' + v : v).slice(0, STUDY_SECTION_MAX);
         });
         const patch = {};
-        if (sections) patch.study = study;
+        if (sections) {
+          patch.study = study;
+          const kind = d.gen && d.gen.ok && !d.respEdited && getAiMode() === 'auto' ? d.gen.kind : kindNow();
+          patch.studySource = { kind: kind, host: kind === 'general' ? '' : host(srcUrl() || '') };
+        }
         let added = 0;
         if (parsed.cards.length && d.addCards) {
           const room = Math.max(0, CARD_MAX - (it.cards || []).length);
@@ -3268,6 +3337,8 @@ ${src}
     m.scrollTop = 0;
     $('#modal-wrap').classList.add('on');
     if (onMount) onMount(m);
+    // Every window can be closed from the top: add a ✕ when the window doesn't have its own.
+    if (!m.querySelector('.dr-close')) m.insertAdjacentHTML('afterbegin', '<button class="dr-close modal-x" data-act="close-modal" title="Close (Esc)" aria-label="Close">✕</button>');
   }
   const modalOpen = () => $('#modal-wrap').classList.contains('on');
   function closeModal(force) {

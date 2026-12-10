@@ -209,3 +209,50 @@ test('only links that are in the sheet can be fetched for AI notes', () => {
   eq(h.api('fetchArticle', 'hld:design-twitter').reason, 'video');
   throws(() => h.as(VIEWER, () => h.ctx.fetchArticle('hld:scalability')), /view-only/);
 });
+
+/* ── videos: outline instead of a transcript ── */
+const WATCH = (title, desc, secs) => '<html><script>var ytInitialPlayerResponse = {"videoDetails":{"videoId":"8zX0rue2Hic","title":' + JSON.stringify(title) + ',"lengthSeconds":"' + secs + '","author":"Gaurav Sen","shortDescription":' + JSON.stringify(desc) + '}};</script></html>';
+const DESC = 'CDNs serve static content from servers near the user.\n\nCourse: https://example.com/course\n#systemdesign\n\n00:00 Use case\n00:57 Caching\n1:03:17 Global Cache';
+test('a YouTube topic fetches the video outline (title, channel, length, description, chapters) — no links or hashtags', () => {
+  const h = imported(); const key = item(h, 'Design Content Delivery Network (CDN)').key; const seen = [];
+  h.ctx.__fetch = url => { seen.push(url); return /youtube\.com\/watch/.test(url) ? h.resp(200, WATCH('System Design: CDNs', DESC, 669)) : null; };
+  const r = h.api('fetchArticle', key);
+  eq(r.status, 'partial'); eq(r.kind, 'outline'); eq(r.reason, 'video'); eq(r.title, 'System Design: CDNs'); eq(r.channel, 'Gaurav Sen'); eq(r.chapters, 3);
+  ok(/Title: System Design: CDNs/.test(r.text) && /Length: 11 min/.test(r.text) && /serve static content/.test(r.text), r.text);
+  ok(/Chapters:\n00:00 Use case\n00:57 Caching\n1:03:17 Global Cache/.test(r.text), 'chapters');
+  ok(!/https?:|#systemdesign/.test(r.text.replace(/^VIDEO OUTLINE.*$/m, '')), 'no links or hashtags'); ok(/transcripts/.test(r.message));
+  ok(/watch\?v=8zX0rue2Hic/.test(seen[0]), 'only the video ID from the sheet is fetched');
+});
+test('video outline falls back to oEmbed; a private video and an unreachable YouTube give clear messages', () => {
+  const h = imported(); const key = item(h, 'Design Content Delivery Network (CDN)').key;
+  h.ctx.__fetch = url => /oembed/.test(url) ? h.resp(200, { title: 'CDN video', author_name: 'Gaurav Sen' }) : h.resp(200, '<html>consent page</html>');
+  let r = h.api('fetchArticle', key); eq(r.status, 'partial'); eq(r.title, 'CDN video'); ok(/Title: CDN video\nChannel: Gaurav Sen/.test(r.text));
+  h.ctx.__fetch = url => /oembed/.test(url) ? h.resp(401, 'Unauthorized') : h.resp(500, 'err');
+  r = h.api('fetchArticle', key); eq(r.status, 'failed'); ok(/private, removed/.test(r.message));
+  h.ctx.__fetch = () => { throw new Error('timeout'); };
+  r = h.api('fetchArticle', key); eq(r.status, 'failed'); eq(r.reason, 'video'); ok(/couldn’t be reached/.test(r.message));
+});
+test('YouTube video IDs are read from every link format', () => {
+  const id = u => harness().ctx.youtubeId_(u);
+  eq(id('https://www.youtube.com/watch?v=8zX0rue2Hic'), '8zX0rue2Hic'); eq(id('https://youtu.be/8zX0rue2Hic?t=30'), '8zX0rue2Hic');
+  eq(id('https://www.youtube.com/watch?list=PL1&v=8zX0rue2Hic'), '8zX0rue2Hic'); eq(id('https://youtube.com/shorts/8zX0rue2Hic'), '8zX0rue2Hic');
+  eq(id('https://www.youtube.com/embed/8zX0rue2Hic'), '8zX0rue2Hic'); eq(id('https://www.youtube.com/@gkcs'), '');
+});
+test('the AI prompt says what the source is: outline, transcript or topic only', () => {
+  const h = imported({ props: { OPENAI_API_KEY: 'sk-' + 'x'.repeat(40) } }); const key = item(h, 'Design Content Delivery Network (CDN)').key; let prompt = '';
+  h.ctx.__fetch = (url, o) => { if (/responses/.test(url)) { prompt = JSON.parse(o.payload).input[1].content; return h.resp(200, { status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{}' }] }] }); } return null; };
+  h.api('generateStudyNotes', key, { article: 'VIDEO OUTLINE …', kind: 'outline', auto: true });
+  ok(/NOT a transcript/.test(prompt) && /Follow the video's outline/.test(prompt) && !/Base the notes on the article/.test(prompt), 'outline prompt');
+  h.api('generateStudyNotes', key, { article: 'so today we talk about CDNs', kind: 'transcript' }); ok(/This is a video transcript/.test(prompt), 'transcript prompt');
+  h.api('generateStudyNotes', key, { article: '', allowGeneral: true }); ok(/No article text is available/.test(prompt), 'topic only');
+  h.api('generateStudyNotes', key, { article: 'text', kind: 'evil' }); ok(/Base the notes on the article/.test(prompt) && !/NOT a transcript/.test(prompt), 'unknown kind ignored');
+});
+test('saved notes remember their source; manual edits keep it, a new import replaces it, bad values are dropped', () => {
+  const h = imported(); const key = item(h, 'Scalability').key; const study = { core: '- a' };
+  let it = h.api('updateItem', key, { study: study, studySource: { kind: 'outline', host: 'youtube.com' } }).item;
+  eq(it.studySource, { kind: 'outline', host: 'youtube.com', on: '2026-12-09' }); eq(Object.keys(it.study), ['core'], 'source is not a section');
+  it = h.api('updateItem', key, { study: { core: '- b' } }).item; eq(it.studySource.kind, 'outline', 'kept on edit');
+  it = h.api('updateItem', key, { study: study, studySource: { kind: 'general', host: 'x.com' } }).item; eq(it.studySource, { kind: 'general', host: '', on: '2026-12-09' });
+  it = h.api('updateItem', key, { study: study, studySource: { kind: 'hack', host: '<b>' } }).item; eq(it.studySource, null);
+  eq(item(h, 'Scalability').studySource, null); it = h.api('updateItem', key, { study: {} }).item; eq(it.studySource, null);
+});
